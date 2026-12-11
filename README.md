@@ -8,7 +8,7 @@ Static HTML site for [princetondigitallabs.org](https://www.princetondigitallabs
 pdl-site/
 ├── index.html                  # Homepage
 ├── publications.html           # Publications index
-├── donate.html                 # Donation page (Zeffy + Venmo)
+├── donate.html                 # Donation page (Zeffy)
 ├── pub-sdd-mapping-study.html  # SDD paper
 ├── pub-carcassonne.html        # Science of Carcassonne
 ├── pub-ticket-to-ride.html     # Science of Ticket to Ride
@@ -64,13 +64,6 @@ src="https://www.zeffy.com/en-US/embed/donation-form/YOUR-FORM-ID"
 ```
 The placeholder disappears automatically once a real src is set.
 
-## Venmo QR code
-
-1. Save your Venmo QR as `images/venmo-qr.png`
-2. In `donate.html`, replace the `<div class="venmo-qr-placeholder">` block with:
-```html
-<img src="images/venmo-qr.png" alt="Venmo QR code for PDL" width="180" />
-```
 
 ## Cancelling EasyWP
 

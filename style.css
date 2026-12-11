@@ -363,7 +363,7 @@ img { max-width: 100%; height: auto; display: block; }
 .zeffy-embed {
   width: 100%;
   border: none;
-  min-height: 600px;
+  min-height: 750px;
   border-radius: 6px;
   margin-bottom: 48px;
 }

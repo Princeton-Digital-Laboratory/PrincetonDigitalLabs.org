@@ -62,34 +62,14 @@
       <cite>Stan Berteloot — Trustee at Princeton Digital Laboratory</cite>
     </div>
 
-    <!-- Recent publications -->
+    <!-- Latest publication -->
     <section class="publications-section">
-      <h2 class="section-heading">Recent publications</h2>
+      <h2 class="section-heading">Latest publication</h2>
       <ul class="pub-list" id="home-pub-list">
 
         <li class="pub-item">
           <p class="pub-meta">Nov 20, 2026 &mdash; Publication</p>
           <h2><a href="pub-agentic-assistants.html">The PDL Agentic Assistants Marketplace</a></h2>
-        </li>
-
-        <li class="pub-item">
-          <p class="pub-meta">Sep 13, 2026 &mdash; Publication</p>
-          <h2><a href="pub-sdd-mapping-study.html">SDD: A Systematic Mapping Study and Genealogy</a></h2>
-        </li>
-
-        <li class="pub-item">
-          <p class="pub-meta">Apr 4, 2026 &mdash; Publication</p>
-          <h2><a href="pub-carcassonne.html">The Science of Carcassonne</a></h2>
-        </li>
-
-        <li class="pub-item">
-          <p class="pub-meta">Mar 15, 2026 &mdash; Publication</p>
-          <h2><a href="pub-ticket-to-ride.html">The Science of Ticket to Ride</a></h2>
-        </li>
-
-        <li class="pub-item">
-          <p class="pub-meta">Feb 15, 2026 &mdash; Publication</p>
-          <h2><a href="pub-heroes-of-barcadia.html">The Science of Heroes of Barcadia</a></h2>
         </li>
 
       </ul>
@@ -114,14 +94,14 @@
   <script>
     document.addEventListener('DOMContentLoaded', () => initPage('index.html'));
 
-    // Keep "Recent publications" in sync with publications.html (newest first).
+    // Show the newest entry from publications.html.
     // The static list above is the fallback if this fetch fails.
     (async () => {
       try {
         const res = await fetch('publications.html', { cache: 'no-cache' });
         if (!res.ok) return;
         const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
-        const items = [...doc.querySelectorAll('.pub-list > .pub-item')].slice(0, 5);
+        const items = [...doc.querySelectorAll('.pub-list > .pub-item')].slice(0, 1);
         if (!items.length) return;
         const list = document.getElementById('home-pub-list');
         list.innerHTML = '';

@@ -65,7 +65,12 @@
     <!-- Recent publications -->
     <section class="publications-section">
       <h2 class="section-heading">Recent publications</h2>
-      <ul class="pub-list">
+      <ul class="pub-list" id="home-pub-list">
+
+        <li class="pub-item">
+          <p class="pub-meta">Nov 20, 2026 &mdash; Publication</p>
+          <h2><a href="pub-agentic-assistants.html">The PDL Agentic Assistants Marketplace</a></h2>
+        </li>
 
         <li class="pub-item">
           <p class="pub-meta">Sep 13, 2026 &mdash; Publication</p>
@@ -85,11 +90,6 @@
         <li class="pub-item">
           <p class="pub-meta">Feb 15, 2026 &mdash; Publication</p>
           <h2><a href="pub-heroes-of-barcadia.html">The Science of Heroes of Barcadia</a></h2>
-        </li>
-
-        <li class="pub-item">
-          <p class="pub-meta">Jan 7, 2026 &mdash; Publication</p>
-          <h2><a href="pub-uno.html">The Science of UNO</a></h2>
         </li>
 
       </ul>
@@ -113,6 +113,37 @@
   <script src="components.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => initPage('index.html'));
+
+    // Keep "Recent publications" in sync with publications.html (newest first).
+    // The static list above is the fallback if this fetch fails.
+    (async () => {
+      try {
+        const res = await fetch('publications.html', { cache: 'no-cache' });
+        if (!res.ok) return;
+        const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+        const items = [...doc.querySelectorAll('.pub-list > .pub-item')].slice(0, 5);
+        if (!items.length) return;
+        const list = document.getElementById('home-pub-list');
+        list.innerHTML = '';
+        for (const src of items) {
+          const meta = src.querySelector('.pub-meta');
+          const link = src.querySelector('h2 a');
+          if (!meta || !link) continue;
+          const li = document.createElement('li');
+          li.className = 'pub-item';
+          const p = document.createElement('p');
+          p.className = 'pub-meta';
+          p.textContent = meta.textContent;
+          const h2 = document.createElement('h2');
+          const a = document.createElement('a');
+          a.href = link.getAttribute('href');
+          a.textContent = link.textContent;
+          h2.appendChild(a);
+          li.append(p, h2);
+          list.appendChild(li);
+        }
+      } catch (e) { /* keep static fallback */ }
+    })();
 
     function handleSignup(e) {
       e.preventDefault();

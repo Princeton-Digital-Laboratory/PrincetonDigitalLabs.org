@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Agentic Assistant Architecture v1.0: the design of PDL's role-scoped agentic assistants, with the Shirley project management assistant as its worked example." />
+  <title>Agentic Assistant Architecture — Princeton Digital Laboratory</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <div class="article-header">
+    <p class="article-meta">Oct 1, 2026 &mdash; by Administrator &mdash; <a href="publications.html">Publication</a></p>
+    <h1>Agentic Assistant Architecture</h1>
+  </div>
+
+  <div class="article-body">
+    <p>
+      The mapping study found that specification-driven development has plenty of tooling and almost
+      no evidence. The Agentic Assistant Program is how Princeton Digital Laboratory sets out to
+      produce that evidence: a toolset that implements SDD, so its effect on productivity can be
+      measured in real teams. This paper publishes the design of that toolset.
+    </p>
+
+    <h2>The architecture</h2>
+    <p>
+      Each agentic assistant is scoped to one human capability &mdash; requirements, technical design,
+      quality, project management, and the engineering of the assistants themselves. It is a
+      specialised tool in the hands of the people who practise that capability, not a replacement
+      for them.
+    </p>
+    <p>
+      Every assistant rests on three concepts: <strong>practice</strong>, how the work is done;
+      <strong>knowledge</strong>, the deliverables and shared terminology the work produces; and
+      <strong>improvement</strong>, the record of where the practice did not fit. The key design
+      choice is where each of these lives. Professional method ships inside the portable assistant
+      package. An organisation's own practice, its deliverables and its improvement record live
+      outside the assistant, in documents that people own and can read and correct. A simple
+      placement test decides which side of that boundary something belongs on. The paper describes
+      the seven architectural components built on that split.
+    </p>
+
+    <h2>The worked example: Shirley</h2>
+    <p>
+      The architecture is demonstrated end to end on Shirley, the project management assistant,
+      named after Dame Stephanie Shirley. Shirley is anchored on PMBOK 7 and the PMI practice
+      standards, and her first release covers project planning: through guided elicitation she
+      produces a project initiation document, a project plan and a kickoff deck. Shirley v1.0.1 is
+      published alongside the paper, so every claim about the design can be checked against the
+      actual package.
+    </p>
+    <p>
+      The paper also describes a first generation of these assistants deployed at a supply-chain
+      software company. It is a design paper: measuring whether the structure delivers is the work
+      of the pilot program that follows.
+    </p>
+
+    <p>
+      Published under CC BY 4.0.<br />
+      Paper: <a href="https://doi.org/10.5281/zenodo.23004328" target="_blank" rel="noopener">10.5281/zenodo.23004328</a>
+      &nbsp;&middot;&nbsp;
+      Shirley v1.0.1: <a href="https://doi.org/10.5281/zenodo.23003901" target="_blank" rel="noopener">10.5281/zenodo.23003901</a>
+    </p>
+
+    <div class="article-nav">
+      <a href="pub-sdd-mapping-study.html">← Previous: SDD: A Systematic Mapping Study and Genealogy</a>
+      <a href="pub-agentic-assistants.html">Next: The PDL Agentic Assistants Marketplace →</a>
+    </div>
+  </div>
+
+  <div id="site-footer"></div>
+
+  <script src="components.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => initPage('publications.html'));</script>
+</body>
+</html>

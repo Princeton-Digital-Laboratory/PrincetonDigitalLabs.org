@@ -10,6 +10,7 @@ pdl-site/
 ├── publications.html           # Publications index
 ├── donate.html                 # Donation page (Zeffy)
 ├── pub-sdd-mapping-study.html  # SDD paper
+├── pub-agentic-assistant-architecture.html # AAA paper
 ├── pub-carcassonne.html        # Science of Carcassonne
 ├── pub-ticket-to-ride.html     # Science of Ticket to Ride
 ├── pub-heroes-of-barcadia.html # Science of Heroes of Barcadia

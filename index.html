@@ -62,14 +62,19 @@
       <cite>Stan Berteloot — Trustee at Princeton Digital Laboratory</cite>
     </div>
 
-    <!-- Latest publication -->
+    <!-- Latest publications -->
     <section class="publications-section">
-      <h2 class="section-heading">Latest publication</h2>
+      <h2 class="section-heading">Latest publications</h2>
       <ul class="pub-list" id="home-pub-list">
 
         <li class="pub-item">
           <p class="pub-meta">Nov 20, 2026 &mdash; Publication</p>
           <h2><a href="pub-agentic-assistants.html">The PDL Agentic Assistants Marketplace</a></h2>
+        </li>
+
+        <li class="pub-item">
+          <p class="pub-meta">Oct 1, 2026 &mdash; Publication</p>
+          <h2><a href="pub-agentic-assistant-architecture.html">Agentic Assistant Architecture</a></h2>
         </li>
 
       </ul>
@@ -94,14 +99,14 @@
   <script>
     document.addEventListener('DOMContentLoaded', () => initPage('index.html'));
 
-    // Show the newest entry from publications.html.
+    // Show the two newest entries from publications.html.
     // The static list above is the fallback if this fetch fails.
     (async () => {
       try {
         const res = await fetch('publications.html', { cache: 'no-cache' });
         if (!res.ok) return;
         const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
-        const items = [...doc.querySelectorAll('.pub-list > .pub-item')].slice(0, 1);
+        const items = [...doc.querySelectorAll('.pub-list > .pub-item')].slice(0, 2);
         if (!items.length) return;
         const list = document.getElementById('home-pub-list');
         list.innerHTML = '';
